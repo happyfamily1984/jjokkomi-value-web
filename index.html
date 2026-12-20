@@ -43,6 +43,10 @@ p{margin:0 0 10px}
 .lede{color:var(--muted);font-size:16px;max-width:42em}
 .install-card{background:var(--accent-soft);border:2px solid var(--accent);border-radius:var(--radius);
   padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+/* 이미 설치되어 앱으로 실행 중이면 설치 카드 전체를 숨김 (깜빡임 없이) */
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){
+  #install-card{display:none!important}
+}
 .install-card h2{margin-bottom:4px}
 .install-card .btn-primary{width:100%;font-size:20px;padding:16px 22px;margin-top:12px}
 .install-card .btn-primary[disabled]{opacity:.65;cursor:default}
@@ -750,6 +754,7 @@ function standaloneHTML(){
      (설치는 공개 링크를 크롬에서 열었을 때 가능) */
   clone.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],link[rel="icon"]')
     .forEach(function(l){l.remove()});
+  var ic=clone.querySelector("#install-card");if(ic)ic.classList.remove("hidden");
   var ig=clone.querySelector("#install-guide");if(ig)ig.classList.add("hidden");
   var is=clone.querySelector("#install-status");if(is)is.textContent="";
   var ib=clone.querySelector("#btn-install");
@@ -800,20 +805,22 @@ render();renderRecords();renderRequests();refreshGithub();
 /* ===== 웹앱(PWA) 설치 + 서비스 워커 ===== */
 (function(){
 "use strict";
+var card=document.getElementById("install-card");
 var btn=document.getElementById("btn-install");
 var status=document.getElementById("install-status");
 var guide=document.getElementById("install-guide");
 var deferredPrompt=null;
 
 function isStandalone(){
-  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
+  return (window.matchMedia&&(
+      window.matchMedia("(display-mode: standalone)").matches
+      ||window.matchMedia("(display-mode: fullscreen)").matches
+      ||window.matchMedia("(display-mode: minimal-ui)").matches))
     ||window.navigator.standalone===true;
 }
-function showInstalled(msg){
-  btn.disabled=true;
-  btn.textContent="설치 완료 — 홈 화면 아이콘으로 여세요";
-  status.textContent=msg||"이미 설치되어 앱으로 실행 중입니다.";
-  guide.classList.add("hidden");
+function showInstalled(){
+  /* 이미 설치된 상태에서는 설치 카드 전체를 숨김 */
+  if(card)card.classList.add("hidden");
 }
 function showGuide(msg){
   guide.classList.remove("hidden");
@@ -837,7 +844,7 @@ window.addEventListener("beforeinstallprompt",function(e){
 
 window.addEventListener("appinstalled",function(){
   deferredPrompt=null;
-  showInstalled("설치가 완료됐어요. 홈 화면의 “가치 산정” 아이콘으로 열 수 있습니다.");
+  showInstalled();
 });
 
 btn.addEventListener("click",function(){
