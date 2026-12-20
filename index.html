@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f766e">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101614">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="가치 산정">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAbfElEQVR4nO2deZRkV32Yv/u2Wrurq6u36ZnRjBbG1siSkISCFQkkR1hIKAjDORG2Zcc4nARIsB0I2CfASeI/AiZhjY1tsGMSOXZiOcdyOCw2YRFCIkJCAgmBpGFmNKMZzUxPL9VV1bW+9+7NH++9mh5pll5qul+/d79z+kxP96u61VVf3frd5fe7ovTbv6nQbD5SYg4VMYaKIOVmP5oti7HZD0CjGSRa6LggBMK2QekPzPWghdYkCi20JlFooeOCYSBsS4cc60QLrUkUWmhNotBCaxKFFlqTKLTQmkShhdYkCi20JlFooeOCUsGmJCE2+5FsabTQcUEplK932a0XLbQmUWihY4Ty/c1+CFseLXRc0DH0QNBCxwilNyatGy10XBAC5Xl6t9060ULHCSm10OtECx0XhEB5EqQWej1ooeOEkkHYoQeGa8ba7AewXoQQiPDfLY+UGFJiGMamlDKQbP2B6ZYU2hACQwh8KXF9n67nIVUCVtmkwhBgmgZs8N8jEGQsC8cwMA0DqRRyC8q9pYQ2hEAIwVK3S891KWazlPN5LhubYCiTQQFbvp82TczhImywS76SPDc/x0xziaVOG8c0GXIyCAT+FuostozQlmEEIvser7poN/dc92pec+kruLhSoZwvbPbDSwT1bof91QUePnKIL+57hu8cfQFX+pQyWRRbIxwRcS8FZgiBAhZbTa7fdTEfvO0N3LH3ShzT7F+zVZ7suGO8ZBzyzUMH+PSjD/PVgz8ha1o4loUf8zJlsRbaNAy6nkvP8/gPd9zF+299PXYosidlEIKQkAFhDFCoYAVeKcwwvAP486ee4P1f/wqNbpehTCbWUsc25DANg47rUspm+cyv3sObr7oGAD+cBbAMPeM4aAQCIU711L5SoBS/etW1/MzEFL/+hb/mQHWBguPEVupYWmEIQc/zyFoWX3rnb/Hmq67B9X0Ugei6P94YTCEwDQNPSq6ZmuaBX3sHl5RHafS6mCKW6sRTaICu5/IHd9/DNTt24vo+tmlqkTcJK5R6JJPl3jfdTdF26PleLEO92AltGQbVVpN/fcvr+KVrr+/LrNlcIqmvntzGp1//RtqeF8sOJlZCCyHoeC67Rit84LY7kUrpWDlGRFL/4hVXc/ule6h1O5gx66VjZYspBM1ul3fddAsjuRxSqVh+rKUZIQRKKd53w2uxDGOj13/OS2yEFkLQ9X22lUr8+s/eGAwAtcyxwwzXBW7cuYubdu4OB4jxeZ1iI7QhBK1uh9de+lNMFIdQA+idlf4649d6ifZ43LVnLz3Pj9WnaGzmoQXBE/Vze34Kwu9funK1lvvUDJ7odbnpot0UM/Gak46N0FIpHMviqukdwPpldKVP2/PCOHz9jy8JKBXImDEtMuuYOYqezotHykwVhjjRXMIxzVhsP4iF0EIIer7P5NAwrxifBF6+r2Cl+Eox127S9r1YPMFxRAA5y6aSza9pFkkIgVSKou2wZ3SMw7UqWdMkDkUYYiF0hCEE9jqm6Vzpc6K11N/nsd6QJakooOW5dJsNpvLF0zZ6rQYhROxmOmIlNKx90CKVYrbdwpOyPxKP0xMdN0wR7HOebTfZVhha85s/bs9xbGY51kr0hC65PTq+15dZc26iadGe9Flye/2fbXW2vNCC6CO01/9+M1jPJ8JmxfpRqy2vl4xsHxIgNARCuFJu6nyouSxmX4mgy5MSDMPYtMcuhMCVMjED6EQIvdkopej2ekgpMU0Tx7b7v5NK4fk+nu/jLyvGaBoGjuMA0HPd036nWTuxGxRuJRTh3m3X5Z996IPMVhfIGCY3XHcdv/vu36DZbpPPZslncoDCkz61RoNCLs/3fvw0H/rkJ/CBTrfLZ//97/LTl1xCu9vVszPrQAu9DgQgpaSQy7HUavLcM88EtTVsC9/3yWezfPepJ3ngkUfANNk2NsY/uf12bMvkhePH+f73vgf5PIVikaFCASllIuLYzUQLvU6kUmQch4u2TfPUj36EsG18KWl3OoyXK3z5wQf53B9+BvJ5xnfs4K5/dCuGYdBstTDyeYxMhm3j45SGhnTYMQB0DL1elMI0TLaNjyPDMl6NZpOe5+Ern4V6DbNcJlseRQK1RgMbk8VGA+n7eK7LaKlEPpvF3+SBbRLQQq8TBSBg2/g4QNj7tum5LlJKXjwxg5XNMjI8RK1WY762iEUgNgBSMjE6SsZxtmSlorihhV4nQgiklEyPT0CY99jpdel0u3R6PY6dPMn01BS7prfjNRrMV6sIYLHRAEOAlEyNj2Mahi6lOwC00OtEAL4vmaxUMMLpuq7r0u52aHc6zCzMUxkZYaw8Ar0eJ+bmgLCHDjOnpypjQSbIJv0NSUILvU6EEPTcHuVSiXwuFyzydLu0O12q9TqdpSVGikNMVirgeZyYm0NKeSrkMAwmKmN4vq9nOAaAFnoA5HM5Lt6+g/JwCSklynUBaHc6UK8zNTbGjskpkJK5ahXHMGh1OgAYlsWlO3eSMx09IBwAetpuHSjAMk0+8rnP8oNnfkyjuYRhGBjZLL/z8Y8hhMAeHeWB7z3G/3vqSezxCf7+4Ye4+V+9g32HD2E7DoZp8juf+BivuGgXH/037yNrBXPYWu61oYVeJ0IIvv7II3z/R0+TKxQCEU2T5w4dAhTCtpmrVoPC7BmHhVqNR3/4VJAzGe7heObgQdrtdmL2U2wmOuRYBwLwfJ97f++jHPrGA7zldT9Pr92mt7TEh97xTt79y/fQO3qED/yLd/DfP/wReouLTI9P8JU//hyVkRF67TY7p6Z4/L7/zRf/6LM4th2sFureec3oHnoAFHM5KsUSu7dvD6belKLr9sKpOZMdk5PsnNoGuSyNVpNGqxn0xp7HeHmU7ZOTtLtdZIySTbcquoceAJ6UdHyXqbExMAwwBAuLNWbm58G2GS4UKeRy5PIFltptDr94LBBaKSYqo0Cw406zfrTQAyCoJiSZGhvDsCwQBgv1GrVGHfI5hotFivk8w4UCvW6XE/NzodCSqbFxLNPSU3YDQgs9AIQQ+L7PeLlMPpcDYGFxkWqtjpkvMFwskHEcRksl8HyOnDiB5/sgRLiokoz0pzighR4A0eBwtFSimM8DUK3XqDYalIpFCvk8jm0zWhoB3+PYzExQnMU0mRof15uSBogWehCEPXQxX6BSGgEhOHriBPPVBcbLZbJOBsMwGCuXQcCzh57HdV2E7TAxOhoIvdl/Q0JIhNBCCCxhbNo8riAocJPPZhmvjGKZJs1OB6/XY6w8SjaTAWCyUsEyLRbrjaBQS7FIZWQk2Ae9ST20UgpLbF5O46BJxLSdAPK2Tcf3Ni3zW0mJbduUikN4c7M0pITqApmMg2PbCCEoFYt48/N4AO02Ymyc0VIpWBnchMcctZm37cR8QiRCaIAhO8NSr0dP+ptSm0MIQa/X462338HFk1M4+Ry9dpur9u7F8zx83+fnXv1q3Pe8Fyebpee6VEZGKORy+L7c8B46+lRxDJMhO7OhbV9IEiO0IQTjuQInWkv46tSRbxuFaZi0u11uveEG7nztLSgUAkHX7dHqtAG45vK93PjK6yCsgiGVT32piUJtaOynCGQ2hcF4rpCopNzECA3gmCbThSHmOy06vhccS7ZhBG01mk1qqkFUAkeI4OxsgGanQ6PVZHlJF2sTzo8RQH4dxRrjTKKEhuAckMl8UZfTPQODKqcbZxIndIRtmNhOMl80zdlJrNCgV9/ORpI/sBItdJJfOM2ZSdaIQJN6tNCaRKGF1qwfw9i0pfuXooXWrAu/sYSsL6Gi/SjR1yaR6EGhZgPwPPxGA08qlG0hMg7CcRCmGYgdZuZsFFpozfoQIgg5ANnpQqcLhoGwTIxMBuHYgdxRWHKBBddCawZHFGooheq5+F0XDBCGibBthHXq377gUXQSOb5W2cO2tdCaC8MyWZXvBzF2dDKRYSBMAwwTw7ZACIRlgSGC3jzifPtMpOzfp/J8kL4WWrMBRD13vzdWKNcDPPxOZ9nvRVCRNZRUmNa5V8d8HyVVcDspQSkttGaTWC7xcmQYcihQfm9l9xOFKUJooTUxZg3Tf3oeWpMotNCaRJHqkOO0LPELlLL10kz0C5Fd7SsZhpHBaMoUIjFZ3KsllUJH+X4X8kWPZqjO1MagztWWSiEAUxgvu0Nfyn7qV5pIpdACged7LC416LouQgiG8wWKufwA2wh651qzQTOs1l/IZikVhgbyRpJK9ZNbv3voeR48sA/X89hRHuWOvVcyXiwGNahT1lOnSuioZz5ZXeDFuRm6yyp+GkIwUhxi1+Q0mfAM7vVQby5x+ORxWu12fxFMEBxfsWtiG8OF4prvW4UyH5yb4733/xVffuZpXNcDgjnZnSOjfOD1b+CdN94cZsAbqUl2SJXQAsGRkyc4OjuDZVrY1rI/X8FCo85Sp80Vuy4l4zj9N8BKia6vNursO3o4qOi0fHFAQbvb5ZkXnmfPjl2Uh4ZX3YYMe92D83O85tMf5VhtkdFCEZGJSuwIqp0W7/qLz3OkWuU//uNfCEsWpEPpVARZKiox0GpyfH4W27LC+Xh16guFbVn0XJfDJ48DrEq06HrP9zg8cwwhBKZhoDi9DTM8huLwzDE831t1GxHvu/8+jtUWGR8axpcST/p44b+2YTI6PMJ/+vrf8e2D+zGFCIpDpoBUCB1Jc2JhLuzDziyRUgrLNFls1Gm2W8HPVphqG81mzNUW6fR6gcxn2GijVCB1p9djrrZ42m3Phy+DAjqPHn6eL/74h5TzBXqe97Lrol5cSsl/eeBrwf3rHjpZ+L7PUqeNIcQ5JRVCIJWi3moGP1jh5q9o8FVrLgXfn+t2Kri+1lw67bbnI7rLb+3fh+u656x45CtFzsnw+JHD1LvdoDxaCg4lSo3Qq2Wt526vRpq1CtYLi1KeD4HAkzJVZ7ekRmjDMLBM85whR4QAMrZz6j8rIJLTsZ1gs8y5bhfM6QXXsnqxLypXUOfp1QXgSZ+xQpGc4wR/dwrCjlQIrQhiysrwSNBbneN1lVLi2DYjxWBabcWDtvCy8bDg+fmvF8G1y257PqKqqnfuvZKd5VG6vnfWsMMyTTrdDndfe31wmGdKeulUCB1JOVkeJZ/N4nrey3orIUQ4S+GzfXwSy7RWPCCM2lAohvIFxkbK9MIFG3HaNdHZ4C5jI2WG8oVVTdtFA71KocC/u/2NLDUawdRgOHMihMAQAseymG3U+ZkdO3nXTTcj9bRdMjENk8umd/allsum7Tzfx5M+O8YnmRgJjlpby7QdwO6JbVSGS7iehy9lvw1fSlzPozJcYvfEtjW1YRoGUinefsNN/Ns3vIlGp81Cq4nr+7i+T9vtMVurccW27dz7K2+nlA0OMUpDuAEpW1gByGdzXLH7Mk4szLFQr+H5PkJAIZtjcnSM4Xxh3W2YpsmenbuZq1U5uVil63YByNgZJkbKjJXK67p/I5yx+PAb38zrL7+C33/wGzx+5HDYexd5y9XX8lu33MpQJnvaEnkaSJ3QEPRy28cmmB6b6B8UH23kGdTGIYCxUiCv5/vAYGtBi3Cx5ObL9nDzZXuodzr40mc4lws2K0HqZIaUCg30N+5Eki3fb3Gh2lj+s0FgGkZ4JBwMZ7P9n0cLMGmTGVIs9MsGhRvQxtl+th76nyzL8urSuG00IrVCJ420DPrOR3rfyppEktoeOshYCuLZ5d8PvJ1l93shNtwrpfCXDf6i0COtYUdqhRbQX9Fb/v1q9yefjTOleYkBtxGlWVnL3yTh91F6VtpCkdQKXW8uMV+v0XN7CGEwXCgwVioPbGpNIGh3u8zVqrS6wTmF+UyOsVKZXGb9B13KcBvqfHOJex97hG/t34fneUyPlHnrtddz656fBi7Mp0KcSZ3Qnu9zeOYYc7XF017shUaN4wtz7J6cpjw0vO52js2d5Nj8bLhwE7RRbTSYqc4zXRlnemxizfcdzS//7VM/4L33/xXPz85iWCYCgS99/uyRh7jnVT/LJ99yN+VcPlVSp07og8ePMldbJGPZ/V1vQSE18DyPfUcPc/muSxhe5T4LOBVKHJuf5dDMMRzLDtK8lk2pKaU4NHMMhGC6Mr7qNqIw44H9+3jLf/1DsrbN2PBwsN012scvBPc+/C1qnTZ/8/Z3BU2v/Cna0qRi5BBtMpqvL7JQr5Gx7VOpUeHvg8TTIJn08MzxoFdbg8ydXpdjcydxLDv4eb+NZVtMLZtjcyfp9Lr9TU0raiPsmTuex/vuvw/HtMg7GVzfx5cSX8kgDcv3GS9X+D9PPsH/euIxDJ2ClSwEQc84U10IZgPO4o9CYRgGrU6rn02y4h134WWzi9XTwowzPh4R7OqbXayedtvzEaVWfX3fMzxx9AUKmUx/Wf2l+EpiWzZ/8p0H8aRMTciRCqEh2OfcdXvhNN25U7CUgmY3qKWx2hSsVrez4hSsVtjGalOwnnzxKEh5zs8PqRQZy+Lg3CyNbre/oSnppEZoTTpIjdCGYZCxnfPGxio87L6QCTf7rDIFK5/JhlnW57g4LKGQD9tYac8Z3eXV23eAYZzzQ8AQgq7nccnYOEOZTD9cSTqpEDpKwZosjwazAWd5XQVBRkg+m6dUWGMK1kgwl30uSaNyCeMj5dNuez6isOHWPZdz7Y6LaHa7Z503N4WB67n883/4WqyzlFRIIqkQOpKyMjzC6HApqGcXruKJ8PdB+QKJAnZNbjtvrH2mNhSKrJNhemyCnheUGTvVxqlYuee5TI9NkHUyq0/BUoqsZfGxN99Nz/do9brYpolpGJjCwAqTgWer87zp6mv5xWuv7y/CpIF0/JXLuGTbDibLo3jSx/W8frUh1/OwLIs9O3b1s1bWmoI1XRln9+Q0wLI2gvQrgN2T00xXxtfURpSCdctle/ibt/9LpoaGmavXWWy3qHXazDeXWGw1+ac33syf/fKv9d9MaSF1CyuWaXLp9E7GS+ULuvQ9PTZBeah0QZa+jbCn/oWrXslrLr1ML30vI3VCRwwXimesADrIzUm5TIadE1MXpI1osaRSKPKeW17He2553Wm/15uTUsbZto8Oqo5/dD9n2j46qDai+nl6++gpUiv02baPDrydM2wfHfT9n2n7aFpJ59tYk1i00Ikh2gKVblIr9EsXGi6EDmerDz3YRmTwtXyCTvmkVe70xtDhYPBCFpqJYublhWYGGkcrCWFRGeUtgfIR1hAI82W/TwupFNqX8oKWAou4UKXAAhQIA3/+Ubzn/xxZexqlPIQzirXtNqyL34awCqmTOnVCtzpt9h87QqvTwTBOnQ610Kiz0KgzXRk/49zxavB9nwPHjrDQqGOIU4myrtuk3lxioV7j0umdmGtdxAkldZ/9OL0DfwJKIsygKKPqVek9+3G8Y18i88qPYZT2pkrqdPyVIb70+zLbltWXLSrXZRkmR2dnOLm4AKxic39IdP2hk8eZr9ewLat/SFAU1tiWxXy9xqHwYKLVtoHyQRh4L9xH77lPIawiwi6BsIIvM4vIjCPrP6H3g/cHoUjYUhpIhdCRNDPVhb7MLxsUhqdUWabJi7MzeN7qTqiKVv8arSZzi1Uc2+6nX526JmjHsW3mFqs0Ws1VpWBFYYbqVXH3/T7CGQ3vNBoEqqA3li4iU8GvPYN36H8EvbPSKViJIUrBqoYhwLn8iQqSN1Z5ClZ0WXWpvqKZDKUU1aX6abc9/42C2Qy/+jiqMwOGA5xFVOWBmcWf+VYofCpe6pT8lQQpWD3PXVkKFtDqBQO51adgdVeRgtU97bbnJ7hTVf8JSvmccz5GKYRhoTovorxmuIKY/LAjNULD6pae11qKdjW3W3O5W8NmxZOLwiJNL3Nq/lLTNMnaTrgL7XwpWIJieJTDalOwCtncilOwCmEbK19sCV4uY+RKhDA5T+yE8nsYhYsRdmHZ4kuySYXQUYgxViqfU7ZTKVjZvmyrTcGqDJVWnIJVGSqddtvztyFAKYyRqzFKl6P81qlFlJdda4FyMXfcFTaQ/HADUiJ0JOVYaaUpWNMY4Tndq2lDochmVpGClVldClYkpjCz2Hs/gJAuyE44ZWeEXyYIC9V+EWvqNqztd4Xz0IM7DiPOpELo5Wz1FKxoCs6s/AMyr/oMwqmgunMot4Fyl1C9RXBrWLt+Cefqj4S3SX6oEZG6lcIkpGD1pZ76ebKj1+Md/Vvk/HdR0sXITWFO34k5dkN48SB3p8Sf1AkdsdVTsCKphTOCfcnb4JK3vaQRGVVuXF87W4zYCb1RT38SUrCC/RnqJTMYUTXVjYkm4/Z2iZXQUincDaqSmZQUrEDezRnwKaWCQpCb0vqZicWgUCmFY5rMNOr8ZHYGCOTWxJOorG+j2+W5kzNkbDs2r1cshIZg1azneTx17CiQllnTrUk0x/78/BzHGzUc49zz7htJbIRWBFJ/c99zwDqWhTUXnCgofPDAPlqdTqxKJsTmkciwGueDB57j5FIjrNMcj3e95nSizuYLP3wSy7Ji9WkaG6GVUmRMk+O1Gp9/5GEE4GuhY4cfDgK/fXA/3z6wj6FMNlbHXcRGaAgELmQy/NFDD7DYbqem6vxWQhHM1vznr/0dbgyPuoiV0EopspbN4YV5PvzVL2EIgRejd3/a8aTEMgz+8vFH+cozT1PK5mPVO0PMhIbgSSvnC3zqga/xP594DNs0cc9yMI5m44hk/sGLR/iNv/5Lspa9+nzIDSB2QkdkLJt33/cXfP/okb7U8Xv60kEk82K7xa/c+6cs9bo4Z8jLjAOxFFoqhWNZdDyPO//409z/1PexTTMYKEqpxd4gfCnxQ5mfOPoCN33qoxyYm6UYs4HgcmIpNARPZta2qXc7vPXzn+XDX/0yru8HZQEIeg2pVCx7ia2KUgoZLmer8BgL0zD4b49+h9s+80n2nTxJ3snEVmYAUfrt34y1EUa4eWix1eT6XRfzwdvewB17r8RZts1z+SmtmrXz0sWsb+x7lk988//y98/+iKxl41hWrGWGLSB0hGUYLHW79HyPV120m3uuezWvufQVXFypUB5g+a40U+u02T97kocO7OcLTz/Jwwf340qfUja3ZTqNWO22OxeelOQdh4LI8OSLR3ns0PMUs1lG8nkuG5tgKJNJ2Vb2wRA9Z56UPHfyBCfqdVrdLpZlMpTJIrbYOeFbRmgId+ApRcFxGMoEsVy11eKhg/uRKakMdKEQCDKWhWOa5IpFlArOC2cL9MrL2VJCR8hw8AJgmybOoMvUppRokL2VF7O2pNDL6deP22I9iebCENtpO41mLWihNYlCC61JFFpoTaLQQmsShRZakyi00JpEoYXWJAottCZRaKE1iUILrUkUWmhNotBCaxKFFlqTKLTQmkShhdYkCi20JlFooTWJQgutSRRaaE2i0EJrEoUWWpMo/j9KPI5lPZrV8QAAAABJRU5ErkJggg==">
+<title>가치 산정 앱</title>
+<style>
+:root{
+  --bg:#eef2f1; --card:#ffffff; --ink:#17201e; --muted:#5d6b67; --line:#d8e0dd;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0f2ef;
+  --warn-bg:#fff4e0; --warn-ink:#7a4a00; --warn-line:#ecc27a;
+  --danger:#b42318; --radius:16px;
+  --shadow:0 1px 3px rgba(20,40,35,.08),0 8px 24px rgba(20,40,35,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101614; --card:#1a211f; --ink:#edf3f1; --muted:#a7b5b0; --line:#2c3834;
+    --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#12332e;
+    --warn-bg:#33270f; --warn-ink:#f2c879; --warn-line:#6b551f; --danger:#ff9d94;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 10px}
+.lede{color:var(--muted);font-size:16px;max-width:42em}
+.install-card{background:var(--accent-soft);border:2px solid var(--accent);border-radius:var(--radius);
+  padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.install-card h2{margin-bottom:4px}
+.install-card .btn-primary{width:100%;font-size:20px;padding:16px 22px;margin-top:12px}
+.install-card .btn-primary[disabled]{opacity:.65;cursor:default}
+.install-guide{margin-top:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px}
+.install-guide ol{margin:0;padding-left:22px;display:grid;gap:6px}
+#install-status{margin-top:10px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.small{font-size:13px;color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn-link{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+button:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+  font-size:18px;padding:14px 22px;flex:1 1 220px}
+.btn-request{width:100%;font-size:20px;padding:18px 22px;margin-top:14px}
+.big-text{min-height:190px;font-size:17px;line-height:1.6;padding:16px}
+.result-card{border:2px solid var(--accent)}
+.gh-box{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.gh-row{display:flex;gap:8px;flex-wrap:wrap}
+.gh-row input{flex:1 1 220px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+label{font-weight:700;font-size:14px}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400}
+details.fold{padding:0;overflow:hidden}
+details.fold>summary{cursor:pointer;font-weight:700;font-size:17px;padding:18px;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"펼치기 ▾";font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+details.fold[open]>summary::after{content:"접기 ▴"}
+.fold-body{padding:0 18px 18px;border-top:1px solid var(--line)}
+.fold-body section{margin-top:22px}
+.fold-body section:first-child{margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
+legend{font-weight:700;font-size:14px;padding:0 6px}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);
+  border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.radio-row input{width:auto;min-height:auto;accent-color:var(--accent)}
+.hourly{font-size:15px;background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:14px}
+.hourly strong{font-size:20px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.price{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--card)}
+.price .name{font-size:14px;font-weight:700;color:var(--muted)}
+.price .amount{font-size:clamp(24px,5.4vw,34px);font-weight:800;letter-spacing:-.02em;margin:6px 0;line-height:1.15;word-break:keep-all}
+.price .why{font-size:13.5px;color:var(--muted)}
+.price.main{border:2px solid var(--accent);background:var(--accent-soft)}
+.price.main .name{color:var(--accent)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;
+  padding:2px 9px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);margin-top:8px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);
+  border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:13px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.check li{display:flex;gap:10px;align-items:flex-start}
+ul.check li::before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.script{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.script p{white-space:pre-wrap;margin:6px 0 10px}
+.record{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.record .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.record .amt{font-weight:800;font-size:18px}
+.record .meta{color:var(--muted);font-size:13.5px}
+.record .body{white-space:pre-wrap;margin:6px 0;word-break:break-word}
+.record .edit{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin-top:10px;align-items:end}
+.diff-pos{color:var(--accent);font-weight:700}
+.diff-neg{color:var(--danger);font-weight:700}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.hidden{display:none!important}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .results{grid-template-columns:1fr}
+  .price.main{order:-1}
+  .record .edit{grid-template-columns:1fr 1fr}
+  table{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>가치 산정 앱</h1>
+  <p class="lede">하고 싶은 일이나 고민을 그냥 적어주세요. 소요시간·시장가·고객 가치는
+  쪼꼬미가 알아서 추정해서 최소 수락가 / 권장가 / 프리미엄가로 결과를 내놓습니다.</p>
+
+  <!-- ===== 웹앱 설치 ===== -->
+  <section class="install-card" id="install-card" aria-labelledby="install-title">
+    <h2 id="install-title">앱으로 설치하기</h2>
+    <p class="small" style="color:var(--ink)">홈 화면에 설치하면 아이콘을 눌러 바로 열 수 있습니다.
+    아래 버튼을 누르면 설치가 시작됩니다.</p>
+    <button type="button" class="btn-primary" id="btn-install">앱 설치</button>
+    <p class="small" id="install-status" role="status" aria-live="polite"></p>
+    <div class="install-guide hidden" id="install-guide">
+      <p><strong>이 브라우저에서는 설치 버튼이 바로 뜨지 않아요.</strong>
+      아래 방법 중 하나로 홈 화면에 추가해 주세요.</p>
+      <ol>
+        <li><strong>안드로이드 크롬:</strong> 오른쪽 위 메뉴(⋮) → “앱 설치” 또는 “홈 화면에 추가”</li>
+        <li><strong>아이폰 사파리:</strong> 공유 버튼 → “홈 화면에 추가” → “추가”</li>
+        <li><strong>컴퓨터 크롬:</strong> 주소창 오른쪽 설치 아이콘, 또는 메뉴(⋮) → “앱 설치”</li>
+      </ol>
+      <p class="small" style="margin-top:10px">앱 안의 인앱 브라우저나 다운로드한 파일에서는 설치가 안 될 수 있습니다.
+      그럴 땐 이 페이지의 공개 링크를 크롬(또는 사파리)에서 직접 열어 설치해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ===== 메인: 입력 하나, 버튼 하나 ===== -->
+  <section class="card" aria-labelledby="req-title">
+    <h2 id="req-title" class="hidden">분석 요청</h2>
+    <label for="req-text">무엇을 맡았나요? 얼마 받아야 할지 고민인가요?</label>
+    <p class="small" style="margin:4px 0 10px">금액도, 시간도, 고객 정보도 몰라도 됩니다. 아는 만큼만 편하게 적으세요.</p>
+    <textarea id="req-text" class="big-text"
+      placeholder="예: 지인 가게 인스타 홍보를 한 달 맡아달라는데 얼마 받아야 할지 모르겠어. 사진 찍고 글 쓰는 것까지 해달래."></textarea>
+    <button type="button" class="btn-primary btn-request" id="btn-request">쪼꼬미에게 분석 요청</button>
+    <p class="small" style="margin-top:10px">버튼을 누르면 분석 요청문이 자동으로 만들어집니다.
+    복사해서 쪼꼬미 채팅에 붙여넣거나, 깃허브 이슈로 바로 보낼 수 있어요.</p>
+  </section>
+
+  <!-- ===== 생성된 요청문 ===== -->
+  <section class="card result-card hidden" id="result-card" aria-labelledby="result-card-title">
+    <h2 id="result-card-title">분석 요청이 준비됐어요</h2>
+    <p>아래 <strong>깃허브 이슈로 보내기</strong>를 누르면 요청문이 채워진 이슈 작성 화면이 열립니다.
+    제출하면 쪼꼬미가 주기적으로 확인해 이슈 댓글로 답하고 채팅으로도 알려줍니다.
+    요청문을 복사해서 쪼꼬미 채팅에 바로 붙여넣어도 됩니다.</p>
+    <textarea id="prompt-filled" readonly aria-label="생성된 분석 요청문"></textarea>
+    <div class="btnrow">
+      <button type="button" class="btn-primary" id="btn-copy-prompt">요청문 복사하기</button>
+      <a class="btn-link hidden" id="gh-link" href="#" target="_blank" rel="noopener noreferrer">깃허브 이슈로 보내기</a>
+    </div>
+
+    <div class="gh-box">
+      <h3>깃허브로 바로 보내기 <span class="hint">(기본 저장소가 미리 설정돼 있어요)</span></h3>
+      <p class="small" id="gh-guide">연결된 비공개 저장소로 이슈를 보내면 쪼꼬미가 주기적으로 확인해
+      이슈 댓글로 답하고 채팅으로도 알려줍니다. 다른 저장소를 쓰고 싶으면 아래에서 바꿀 수 있고,
+      바꾼 값은 이 기기에 저장됩니다.</p>
+      <div class="gh-row">
+        <input id="gh-repo" type="text" inputmode="url" autocomplete="off"
+          value="happyfamily1984/jjokkomi-value-app"
+          placeholder="예: 내아이디/가치산정 또는 https://github.com/내아이디/가치산정"
+          aria-label="깃허브 저장소 주소">
+        <button type="button" id="gh-save">저장</button>
+      </div>
+      <p class="small" id="gh-status" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <!-- ===== 직접 계산하기 (선택) ===== -->
+  <details class="card fold" id="calc-fold">
+    <summary>직접 계산하기 (선택)</summary>
+    <div class="fold-body">
+      <section>
+        <h2>내 기준 설정</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="set-target">월 목표 수입 (원)</label>
+            <input id="set-target" type="number" inputmode="numeric" min="0" step="100000" value="4000000">
+          </div>
+          <div class="field">
+            <label for="set-hours">월 청구 가능 시간 (시간)
+              <span class="hint">— 실제로 돈 받는 일에 쓰는 시간만</span></label>
+            <input id="set-hours" type="number" inputmode="decimal" min="1" step="1" value="80">
+          </div>
+        </div>
+        <div class="hourly">최소 시간당 단가 <strong id="hourly-rate">50,000원</strong>
+          <span class="small">= 월 목표 수입 ÷ 월 청구 가능 시간. 이 기준은 위 분석 요청문에도 함께 들어갑니다.</span></div>
+      </section>
+
+      <section>
+        <h2>일 정보 입력</h2>
+        <div class="grid">
+          <div class="field full">
+            <label for="in-work">일 내용 / 결과물</label>
+            <input id="in-work" type="text" placeholder="예: 소상공인 매장 소개 페이지 제작">
+          </div>
+          <div class="field">
+            <label for="in-client">고객</label>
+            <input id="in-client" type="text" placeholder="예: 동네 카페 사장님">
+          </div>
+          <div class="field">
+            <label for="in-hours">소요시간 (시간)</label>
+            <input id="in-hours" type="number" inputmode="decimal" min="0" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label for="in-benefit">고객 이익 추정 (원)
+              <span class="hint">— 모르면 비워두세요</span></label>
+            <input id="in-benefit" type="number" inputmode="numeric" min="0" step="10000" placeholder="예: 2000000">
+          </div>
+          <div class="field">
+            <label for="in-market">대안 / 시장가격 (원)
+              <span class="hint">— 모르면 비워두세요</span></label>
+            <input id="in-market" type="number" inputmode="numeric" min="0" step="10000" placeholder="예: 800000">
+          </div>
+          <div class="field">
+            <label for="in-expense">실비 (원)</label>
+            <input id="in-expense" type="number" inputmode="numeric" min="0" step="1000" value="0">
+          </div>
+          <div class="field">
+            <label for="in-expertise">전문성</label>
+            <select id="in-expertise">
+              <option value="0.10">입문 — 고객 이익의 10% 기준</option>
+              <option value="0.15" selected>일반 — 고객 이익의 15% 기준</option>
+              <option value="0.20">숙련 — 고객 이익의 20% 기준</option>
+              <option value="0.25">전문가 — 고객 이익의 25% 기준</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-urgency">긴급도</label>
+            <select id="in-urgency">
+              <option value="0" selected>여유 있음 — 가산 0%</option>
+              <option value="0">보통 — 가산 0%</option>
+              <option value="0.15">급함 — 가산 15%</option>
+              <option value="0.30">매우 급함 — 가산 30%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-risk">리스크 / 책임</label>
+            <select id="in-risk">
+              <option value="0">낮음 — 가산 0%</option>
+              <option value="0" selected>보통 — 가산 0%</option>
+              <option value="0.15">높음 — 가산 15%</option>
+              <option value="0.30">매우 높음 — 가산 30%</option>
+            </select>
+          </div>
+          <fieldset class="field full">
+            <legend>이 일의 분류</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="kind" value="paid" checked> 유료 일</label>
+              <label><input type="radio" name="kind" value="free"> 무료 / 봉사</label>
+              <label><input type="radio" name="kind" value="portfolio"> 포트폴리오용</label>
+              <label><input type="radio" name="kind" value="discount"> 지인 할인</label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">산정 결과 <span class="small">(만원 단위 반올림, 하한선은 올림)</span></h2>
+        <div class="results">
+          <div class="price">
+            <div class="name">최소 수락가 (하한선)</div>
+            <div class="amount" id="out-floor">—</div>
+            <div class="why" id="why-floor"></div>
+          </div>
+          <div class="price main">
+            <div class="name">권장가 ★ 먼저 제시할 금액</div>
+            <div class="amount" id="out-rec">—</div>
+            <div class="why" id="why-rec"></div>
+          </div>
+          <div class="price">
+            <div class="name">프리미엄가</div>
+            <div class="amount" id="out-premium">—</div>
+            <div class="why" id="why-premium"></div>
+            <span class="badge hidden" id="premium-badge">근거 약함 — 제시 비추천</span>
+          </div>
+        </div>
+        <div class="warn hidden" id="warn-below"></div>
+        <div class="warn hidden" id="warn-kind"></div>
+      </section>
+
+      <section>
+        <h2>근거 분해 — 공식 그대로</h2>
+        <table>
+          <thead><tr><th>근거</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody id="basis-body"></tbody>
+        </table>
+        <p class="small" style="margin-top:12px">
+          권장가 = 있는 근거값(하한선 · 시장가 · 고객 가치 기준값)의 중앙값입니다(2개면 평균).
+          프리미엄가 = 권장가×1.3, 시장가×1.2, 고객 이익의 30% 중 가장 큰 값입니다.
+          시장가와 고객 이익을 입력하지 않으면 지어내지 않고 “근거 부족 · 확인 필요”로 표시합니다.
+        </p>
+        <div class="btnrow">
+          <button type="button" class="btn-primary" id="btn-save-record">이 산정을 기록에 저장</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>양심 체크</h2>
+        <ul class="check" id="conscience-list"></ul>
+      </section>
+
+      <section>
+        <h2>고객에게 말할 스크립트</h2>
+        <p class="small">금액은 위 산정 결과로 자동 채워집니다.</p>
+        <div id="scripts"></div>
+      </section>
+    </div>
+  </details>
+
+  <!-- ===== 기록 ===== -->
+  <details class="card fold" id="records-fold">
+    <summary>기록</summary>
+    <div class="fold-body">
+      <section>
+        <h2>분석 요청 기록</h2>
+        <p class="small">이 기기 브라우저에만 저장됩니다.</p>
+        <div id="request-list"></div>
+        <p id="request-empty" class="small">아직 요청 기록이 없습니다.</p>
+      </section>
+      <section>
+        <h2>산정 기록</h2>
+        <p class="small">실제로 받은 금액과 만족도를 적어두면, “이 금액 받고도 아무 문제 없었네”라는 데이터가 쌓입니다.</p>
+        <div id="record-list"></div>
+        <p id="record-empty" class="small">아직 산정 기록이 없습니다.</p>
+      </section>
+    </div>
+  </details>
+
+  <!-- ===== 다운로드 · 설치 안내 ===== -->
+  <details class="card fold" id="download-fold">
+    <summary>웹앱 설치 · 파일로 다운로드</summary>
+    <div class="fold-body">
+      <section>
+        <p>이 앱은 <strong>설치 가능한 웹앱</strong>입니다. 맨 위 “앱 설치” 버튼을 누르면
+        홈 화면에 아이콘이 생겨 바로 열 수 있습니다.
+        파일로 저장해서 쓰는 방법도 그대로 있습니다. 저장하면
+        폰·컴퓨터에서 인터넷 없이 열 수 있고, 기록은 그 기기의 브라우저에 저장됩니다.</p>
+        <div class="btnrow">
+          <button type="button" class="btn-primary" id="btn-download">가치산정앱.html 다운로드</button>
+          <button type="button" id="btn-open-blob">새 탭으로 열어 저장하기</button>
+        </div>
+        <p class="small" style="margin-top:12px">다운로드가 막히면 “새 탭으로 열어 저장하기”를 눌러 열린 페이지에서
+        브라우저 메뉴 → 저장 / 홈 화면에 추가를 선택하세요.</p>
+      </section>
+      <section>
+        <h2>홈 화면에 추가하기</h2>
+        <ol class="steps">
+          <li>가장 쉬운 방법: 이 페이지 맨 위 “앱 설치” 버튼 누르기</li>
+          <li>안드로이드 크롬: 메뉴(⋮) → “앱 설치” 또는 “홈 화면에 추가”</li>
+          <li>아이폰 사파리: 공유 버튼 → “홈 화면에 추가”</li>
+          <li>컴퓨터: 주소창 오른쪽 설치 아이콘을 누르거나, 다운로드한 파일을 더블클릭하면 브라우저에서 바로 열립니다.</li>
+        </ol>
+        <p class="small" style="margin-top:10px">기록과 깃허브 저장소 설정은 파일이 아니라 각 기기 브라우저에 저장되므로,
+        폰과 컴퓨터에서 서로 공유되지 않습니다.</p>
+      </section>
+    </div>
+  </details>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+function fmt(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function round10k(n){return Math.round(n/10000)*10000}
+function ceil10k(n){return Math.ceil(n/10000)*10000}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+function copyText(text,msg){
+  function done(){toast(msg||"복사했어요")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("복사가 막혔어요. 요청문을 길게 눌러 직접 복사해 주세요")}
+    document.body.removeChild(ta);
+  }
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- 분석 요청문 생성 ---------- */
+function buildPrompt(text){
+  var target=num("set-target"), billable=Math.max(1,num("set-hours"));
+  var hourly=target/billable;
+  return [
+    "쪼꼬미, 아래 일을 분석해서 얼마 받아야 할지 결과부터 내놓아줘.",
+    "정보가 부족해도 질문만 하지 말고, 합리적으로 추정하되 가정한 내용은 명시해줘.",
+    "",
+    "[내가 적은 내용]",
+    text,
+    "",
+    "[내 기준]",
+    "- 월 목표 수입 "+fmt(target)+", 월 청구 가능 시간 "+billable+"시간 → 최소 시간당 단가 "+fmt(hourly),
+    "",
+    "[분석 방법]",
+    "1. 소요시간, 고객이 얻는 이익, 긴급도·책임 수준을 위 내용에서 추정해줘.",
+    "2. 시장가는 웹 탐색으로 확인하고 출처를 밝혀줘. 근거가 없으면 지어내지 말고 '확인 필요'로 표시해줘.",
+    "3. 근거를 셋으로 나눠줘: 시간 하한선(소요시간 × "+fmt(hourly)+" + 실비 + 긴급·리스크 가산), 시장가, 고객 가치(고객 이익의 10~30%).",
+    "4. 최소 수락가 / 권장가 / 프리미엄가를 만원 단위로 제시하고, 각 금액의 근거를 한 줄로 써줘. 권장가가 하한선보다 낮으면 수락하지 말라고 경고해줘.",
+    "5. 양심 체크: 고객이 결과를 다 알고도 다시 이 금액을 낼 것인지 검증해줘.",
+    "6. 고객에게 그대로 말할 가격 제시 문장과, 비싸다고 할 때의 대응 문장을 써줘.",
+    "7. 마지막에, 확인하면 더 정확해지는 것 1~2개만 알려줘."
+  ].join("\n");
+}
+
+/* ---------- 깃허브 저장소 ---------- */
+function parseRepo(v){
+  v=String(v||"").trim();
+  v=v.replace(/^https?:\/\/(www\.)?github\.com\//i,"");
+  v=v.replace(/\.git$/i,"");
+  var parts=v.split("/").filter(function(p){return p.length>0});
+  if(parts.length<2)return null;
+  var repo=parts[0]+"/"+parts[1].replace(/\.git$/i,"");
+  return /^[\w.-]+\/[\w.-]+$/.test(repo)?repo:null;
+}
+var DEFAULT_REPO="happyfamily1984/jjokkomi-value-app";
+function getRepo(){
+  /* 이 기기에 저장된 값이 있으면 그걸 우선하고, 없으면 기본 저장소 사용 */
+  return parseRepo(store.get("gaci-github-repo",""))||DEFAULT_REPO;
+}
+function refreshGithub(){
+  var repo=getRepo(), link=$("gh-link"), text=$("req-text").value.trim();
+  $("gh-repo").value=repo;
+  $("gh-guide").textContent="연결된 저장소: "+repo+" — 버튼을 누르면 제목·본문이 채워진 새 이슈 작성 화면이 열립니다. "+
+    "제출하면 쪼꼬미가 주기적으로 확인해 이슈 댓글로 답하고 채팅으로도 알려줍니다. "+
+    "다른 저장소를 쓰고 싶으면 아래에서 바꿀 수 있고, 바꾼 값은 이 기기에 저장됩니다.";
+  $("gh-status").textContent="";
+  var firstLine=(text.split("\n")[0]||"분석 요청").slice(0,50);
+  link.href="https://github.com/"+repo+"/issues/new?title="+
+    encodeURIComponent("[가치 산정] "+firstLine)+
+    "&body="+encodeURIComponent($("prompt-filled").value);
+  link.classList.remove("hidden");
+}
+$("gh-save").addEventListener("click",function(){
+  var repo=parseRepo($("gh-repo").value);
+  if(!repo){
+    $("gh-status").textContent="주소를 알아볼 수 없어요. '내아이디/저장소이름' 또는 깃허브 저장소 주소 전체를 입력해 주세요.";
+    return;
+  }
+  store.set("gaci-github-repo",repo);
+  refreshGithub();
+  toast("깃허브 저장소를 저장했어요: "+repo);
+});
+
+/* ---------- 메인 버튼 ---------- */
+function getRequests(){return store.get("gaci-requests",[])}
+$("btn-request").addEventListener("click",function(){
+  var text=$("req-text").value.trim();
+  if(!text){
+    toast("먼저 하고 싶은 일이나 고민을 한 줄이라도 적어주세요");
+    $("req-text").focus();
+    return;
+  }
+  $("prompt-filled").value=buildPrompt(text);
+  $("result-card").classList.remove("hidden");
+  refreshGithub();
+  var reqs=getRequests();
+  if(!reqs.length||reqs[0].text!==text){
+    reqs.unshift({id:Date.now(),date:new Date().toISOString(),text:text});
+    store.set("gaci-requests",reqs.slice(0,30));
+    renderRequests();
+  }
+  $("result-card").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("btn-copy-prompt").addEventListener("click",function(){
+  copyText($("prompt-filled").value,"요청문을 복사했어요. 쪼꼬미 채팅에 붙여넣으세요");
+});
+function renderRequests(){
+  var reqs=getRequests(),box=$("request-list");
+  $("request-empty").classList.toggle("hidden",reqs.length>0);
+  box.innerHTML=reqs.map(function(x){
+    var d=new Date(x.date);
+    var dateStr=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    return "<div class='record' data-req-id='"+x.id+"'>"+
+      "<div class='meta'>"+dateStr+"</div>"+
+      "<div class='body'>"+esc(x.text)+"</div>"+
+      "<div class='btnrow' style='margin-top:8px'>"+
+      "<button type='button' data-req-copy>요청문 다시 복사</button>"+
+      "<button type='button' data-req-del>삭제</button></div></div>";
+  }).join("");
+}
+$("request-list").addEventListener("click",function(e){
+  var wrap=e.target.closest("[data-req-id]");if(!wrap)return;
+  var id=Number(wrap.getAttribute("data-req-id")),reqs=getRequests();
+  if(e.target.closest("[data-req-del]")){
+    store.set("gaci-requests",reqs.filter(function(x){return x.id!==id}));
+    renderRequests();toast("요청 기록을 삭제했어요");
+  }else if(e.target.closest("[data-req-copy]")){
+    var found=reqs.filter(function(x){return x.id===id})[0];
+    if(found)copyText(buildPrompt(found.text),"요청문을 복사했어요. 쪼꼬미 채팅에 붙여넣으세요");
+  }
+});
+
+/* ---------- 직접 계산 ---------- */
+function calc(){
+  var target=num("set-target"), billable=Math.max(1,num("set-hours"));
+  var hourly=target/billable;
+  var hours=num("in-hours"), benefit=num("in-benefit"), market=num("in-market"),
+      expense=num("in-expense");
+  var expertise=parseFloat($("in-expertise").value);
+  var urgency=parseFloat($("in-urgency").value), risk=parseFloat($("in-risk").value);
+  var premiumRate=urgency+risk;
+  var timeCost=hours*hourly;
+  var floor=ceil10k(timeCost*(1+premiumRate)+expense);
+  var custLow=benefit>0?benefit*0.10:null;
+  var custMid=benefit>0?benefit*expertise:null;
+  var custHigh=benefit>0?benefit*0.30:null;
+  var marketVal=market>0?market:null;
+  var basis=[floor];
+  if(marketVal!==null)basis.push(marketVal);
+  if(custMid!==null)basis.push(custMid);
+  var sorted=basis.slice().sort(function(a,b){return a-b});
+  var recRaw=sorted.length===1?sorted[0]
+    :sorted.length===2?(sorted[0]+sorted[1])/2:sorted[1];
+  var rec=Math.max(10000,round10k(recRaw));
+  var premiumCands=[rec*1.3];
+  if(marketVal!==null)premiumCands.push(marketVal*1.2);
+  if(custHigh!==null)premiumCands.push(custHigh);
+  var premium=round10k(Math.max.apply(null,premiumCands));
+  if(premium<=rec)premium=rec+10000;
+  var premiumJustified=(urgency>0||risk>0||expertise>=0.20);
+  var kind=document.querySelector('input[name="kind"]:checked').value;
+  return {target:target,billable:billable,hourly:hourly,hours:hours,benefit:benefit,
+    market:marketVal,expense:expense,expertise:expertise,urgency:urgency,risk:risk,
+    premiumRate:premiumRate,floor:floor,custLow:custLow,custMid:custMid,
+    custHigh:custHigh,rec:rec,premium:premium,premiumJustified:premiumJustified,kind:kind,
+    work:$("in-work").value.trim(),client:$("in-client").value.trim(),
+    basisCount:basis.length};
+}
+
+var last=null;
+function render(){
+  var c=calc();last=c;
+  $("hourly-rate").textContent=fmt(c.hourly);
+  $("out-floor").textContent=fmt(c.floor);
+  $("out-rec").textContent=fmt(c.rec);
+  $("out-premium").textContent=fmt(c.premium);
+  $("why-floor").textContent="시간 "+c.hours+"시간 × "+fmt(c.hourly)+
+    (c.premiumRate>0?" + 긴급·리스크 가산 "+Math.round(c.premiumRate*100)+"%":"")+
+    (c.expense>0?" + 실비 "+fmt(c.expense):"")+". 이 아래면 손해입니다.";
+  $("why-rec").textContent=c.basisCount===1
+    ?"시장가·고객 이익 근거가 없어 하한선과 같습니다. 근거를 입력하면 달라집니다."
+    :"근거값 "+c.basisCount+"개(하한선"+(c.market!==null?"·시장가":"")+(c.custMid!==null?"·고객 가치":"")+")의 중앙값입니다.";
+  $("why-premium").textContent=c.premiumJustified
+    ?"긴급·리스크·전문성 근거가 있을 때 제시하는 금액입니다."
+    :"긴급·리스크·전문성 근거가 약합니다.";
+  $("premium-badge").classList.toggle("hidden",c.premiumJustified);
+
+  var wb=$("warn-below");
+  if(c.rec<c.floor){
+    wb.textContent="⚠ 권장가("+fmt(c.rec)+")가 하한선("+fmt(c.floor)+")보다 낮습니다. "+
+      "이 금액으로 수락하면 내 시간의 최소값도 못 받습니다. 거절하거나 범위를 줄이세요.";
+    wb.classList.remove("hidden");
+  }else wb.classList.add("hidden");
+
+  var kindMsg={
+    free:"무료/봉사로 분류했습니다. 그럼 가격 협상을 하지 말고, 대신 시간·범위 상한을 먼저 정하세요. “여기까지만 무료”가 정해져 있어야 유료 일과 섞이지 않습니다.",
+    portfolio:"포트폴리오용으로 분류했습니다. 할인 대신 얻을 것(사례 공개 허락, 후기, 소개)을 문서로 정해 두세요. 얻는 게 없으면 그냥 할인입니다.",
+    discount:"지인 할인으로 분류했습니다. 원래 권장가를 먼저 말하고 할인 폭을 보여주세요. 처음부터 낮은 금액을 말하면 그게 내 가격이 됩니다."
+  };
+  var wk=$("warn-kind");
+  if(kindMsg[c.kind]){wk.textContent=kindMsg[c.kind];wk.classList.remove("hidden")}
+  else wk.classList.add("hidden");
+
+  var rows="";
+  rows+="<tr><td><strong>하한선</strong></td><td>"+c.hours+"시간 × "+fmt(c.hourly)+
+    (c.premiumRate>0?" × (1+"+Math.round(c.premiumRate*100)+"%)":"")+
+    (c.expense>0?" + 실비 "+fmt(c.expense):"")+"</td><td class='num'>"+fmt(c.floor)+"</td></tr>";
+  rows+="<tr><td><strong>시장가</strong></td><td>"+
+    (c.market!==null?"입력한 대안 가격":"근거 부족 · 확인 필요 (지어내지 않음)")+
+    "</td><td class='num'>"+(c.market!==null?fmt(c.market):"—")+"</td></tr>";
+  rows+="<tr><td><strong>고객 가치</strong></td><td>"+
+    (c.benefit>0?"이익 "+fmt(c.benefit)+"의 10~30%, 기준 "+Math.round(c.expertise*100)+"%"
+                :"근거 부족 · 확인 필요 (고객 이익 미입력)")+
+    "</td><td class='num'>"+(c.benefit>0?fmt(c.custLow)+" ~ "+fmt(c.custHigh):"—")+"</td></tr>";
+  $("basis-body").innerHTML=rows;
+
+  var checks=[
+    "검증 질문: 고객이 결과를 다 알고도 다시 이 금액("+fmt(c.rec)+")을 낼 것인가?",
+    "최소 수락가("+fmt(c.floor)+")는 “최소한의 보상”이지 권장가가 아닙니다. 습관처럼 하한선만 부르고 있지 않은가요?",
+    c.market!==null
+      ?"시장가 근거가 있습니다. 권장가는 “내가 비싸게 부르는 것”이 아니라 대안과 비교한 금액입니다."
+      :"시장가 근거가 없습니다. 비싸다는 느낌이 들면, 느낌이 아니라 대안 가격을 먼저 확인하세요.",
+    c.benefit>0
+      ?"고객 이익 "+fmt(c.benefit)+" 중 "+fmt(c.rec)+"을 받는 구조입니다. 고객에게도 남는 이익이 있는가요?"
+      :"고객 이익을 추정해 보세요. 고객이 얻는 게 크면, 그 일부를 받는 건 뻥튀기가 아닙니다.",
+    c.premiumJustified
+      ?"프리미엄가에는 근거(긴급·리스크·전문성)가 있습니다. 근거를 말할 수 있으면 제시해도 됩니다."
+      :"프리미엄가는 근거가 약합니다. 근거 없이 올리는 금액만 피하면 됩니다. 권장가까지는 근거가 있습니다."
+  ];
+  $("conscience-list").innerHTML=checks.map(function(t){return "<li><span>"+esc(t)+"</span></li>"}).join("");
+
+  renderScripts(c);
+  store.set("gaci-settings",{target:c.target,billable:c.billable});
+  /* 기준이 바뀌면 이미 만든 요청문도 갱신 */
+  if(!$("result-card").classList.contains("hidden")&&$("req-text").value.trim()){
+    $("prompt-filled").value=buildPrompt($("req-text").value.trim());
+    refreshGithub();
+  }
+}
+
+function scriptsFor(c){
+  var work=c.work||"이번 작업";
+  return [
+    {title:"1. 가격 제시",text:
+      "안녕하세요. "+work+"은(는) "+fmt(c.rec)+"에 진행할 수 있습니다.\n"+
+      "소요시간 약 "+c.hours+"시간과 작업 범위를 기준으로 산정한 금액이고, "+
+      "범위가 바뀌면 금액도 함께 조정해서 먼저 말씀드리겠습니다."},
+    {title:"2. 비싸다고 할 때",text:
+      "금액이 부담되실 수 있습니다. 다만 이 금액은 작업 시간과 책임 범위를 기준으로 한 것이라, "+
+      "같은 범위를 더 낮추기는 어렵습니다.\n대신 범위를 줄여서 예산에 맞추는 방법은 가능합니다. "+
+      "어느 부분을 우선으로 하실까요?"},
+    {title:"3. 범위 축소 제안",text:
+      "예산이 "+fmt(c.floor)+" 정도라면, 핵심 범위만 먼저 진행하고 나머지는 다음 단계로 나눌 수 있습니다.\n"+
+      "줄어드는 범위와 그에 따른 차이를 정리해서 보내드리겠습니다."},
+    {title:"4. 거절",text:
+      "말씀해 주셔서 감사합니다. 다만 현재 조건에서는 제가 맡기 어렵겠습니다.\n"+
+      "제 기준으로는 이 범위에 최소 "+fmt(c.floor)+"이 필요해서, 그 이하로는 품질을 책임지기 어렵습니다. "+
+      "조건이 바뀌면 다시 말씀해 주세요."}
+  ];
+}
+function renderScripts(c){
+  $("scripts").innerHTML=scriptsFor(c).map(function(s,i){
+    return "<div class='script'><h3>"+esc(s.title)+"</h3><p>"+esc(s.text)+"</p>"+
+      "<button type='button' data-copy-script='"+i+"'>복사</button></div>";
+  }).join("");
+}
+$("scripts").addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy-script]");if(!b||!last)return;
+  copyText(scriptsFor(last)[Number(b.getAttribute("data-copy-script"))].text,"스크립트를 복사했어요");
+});
+
+/* ---------- 산정 기록 ---------- */
+function getRecords(){return store.get("gaci-records",[])}
+function setRecords(r){store.set("gaci-records",r)}
+$("btn-save-record").addEventListener("click",function(){
+  if(!last)return;
+  var r=getRecords();
+  r.unshift({id:Date.now(),date:new Date().toISOString(),work:last.work||"(제목 없음)",
+    client:last.client,hours:last.hours,floor:last.floor,rec:last.rec,premium:last.premium,
+    actual:"",satisfaction:""});
+  setRecords(r);renderRecords();toast("기록에 저장했어요");
+});
+function renderRecords(){
+  var r=getRecords(),box=$("record-list");
+  $("record-empty").classList.toggle("hidden",r.length>0);
+  box.innerHTML=r.map(function(x){
+    var d=new Date(x.date);
+    var dateStr=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    var diff="";
+    if(x.actual!==""&&x.actual!==null&&!isNaN(Number(x.actual))){
+      var dv=Number(x.actual)-x.rec;
+      diff=" · 권장가 대비 <span class='"+(dv>=0?"diff-pos":"diff-neg")+"'>"+
+        (dv>=0?"+":"")+fmt(dv).replace("원","")+"원</span>";
+    }
+    var sats=["","아주 만족","만족","보통","아쉬움","후회"];
+    var opts=sats.map(function(s){
+      return "<option value='"+esc(s)+"'"+(x.satisfaction===s?" selected":"")+">"+(s||"만족도 선택")+"</option>";
+    }).join("");
+    return "<div class='record' data-id='"+x.id+"'>"+
+      "<div class='top'><div><strong>"+esc(x.work)+"</strong>"+
+      "<div class='meta'>"+dateStr+(x.client?" · "+esc(x.client):"")+" · "+x.hours+"시간</div></div>"+
+      "<div class='amt'>권장 "+fmt(x.rec)+"</div></div>"+
+      "<div class='meta'>최소 "+fmt(x.floor)+" / 프리미엄 "+fmt(x.premium)+diff+"</div>"+
+      "<div class='edit'>"+
+      "<div class='field'><label>실제 받은 금액 (원)</label>"+
+      "<input type='number' inputmode='numeric' min='0' step='10000' data-actual value='"+esc(x.actual)+"'></div>"+
+      "<div class='field'><label>만족도</label><select data-sat>"+opts+"</select></div>"+
+      "<button type='button' data-save>저장</button>"+
+      "<button type='button' data-del>삭제</button>"+
+      "</div></div>";
+  }).join("");
+}
+$("record-list").addEventListener("click",function(e){
+  var wrap=e.target.closest(".record");if(!wrap)return;
+  var id=Number(wrap.getAttribute("data-id")),r=getRecords();
+  if(e.target.closest("[data-del]")){
+    setRecords(r.filter(function(x){return x.id!==id}));renderRecords();toast("기록을 삭제했어요");
+  }else if(e.target.closest("[data-save]")){
+    r.forEach(function(x){if(x.id===id){
+      x.actual=wrap.querySelector("[data-actual]").value;
+      x.satisfaction=wrap.querySelector("[data-sat]").value;
+    }});
+    setRecords(r);renderRecords();toast("실제 금액을 기록했어요");
+  }
+});
+
+/* ---------- 다운로드 ---------- */
+function standaloneHTML(){
+  var clone=document.documentElement.cloneNode(true);
+  var t=clone.querySelector("#toast");if(t)t.classList.remove("show");
+  /* 파일 하나만 저장하는 경우 매니페스트·아이콘 파일이 함께 없으므로 링크 제거
+     (설치는 공개 링크를 크롬에서 열었을 때 가능) */
+  clone.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],link[rel="icon"]')
+    .forEach(function(l){l.remove()});
+  var ig=clone.querySelector("#install-guide");if(ig)ig.classList.add("hidden");
+  var is=clone.querySelector("#install-status");if(is)is.textContent="";
+  var ib=clone.querySelector("#btn-install");
+  if(ib){ib.removeAttribute("disabled");ib.textContent="앱 설치"}
+  /* 개인 입력 내용은 파일에 담지 않음 */
+  var req=clone.querySelector("#req-text");if(req)req.textContent="";
+  var pr=clone.querySelector("#prompt-filled");if(pr)pr.textContent="";
+  var rc=clone.querySelector("#result-card");if(rc)rc.classList.add("hidden");
+  /* 깃허브 링크 href에 요청문이 인코딩돼 있으므로 파일에 남기지 않음 */
+  var gl=clone.querySelector("#gh-link");
+  if(gl){gl.setAttribute("href","#");gl.classList.add("hidden")}
+  var tt=clone.querySelector("#toast");if(tt)tt.textContent="";
+  var rl=clone.querySelector("#request-list");if(rl)rl.innerHTML="";
+  var rec=clone.querySelector("#record-list");if(rec)rec.innerHTML="";
+  clone.querySelectorAll("details[open]").forEach(function(d){d.removeAttribute("open")});
+  return "<!doctype html>\n"+clone.outerHTML;
+}
+$("btn-download").addEventListener("click",function(){
+  var blob=new Blob([standaloneHTML()],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download="가치산정앱.html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  toast("다운로드를 시작했어요. 다운로드 폴더를 확인하세요");
+});
+$("btn-open-blob").addEventListener("click",function(){
+  var blob=new Blob([standaloneHTML()],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var w=window.open(url,"_blank");
+  if(!w)toast("새 탭이 막혔어요. 다운로드 버튼을 이용해 주세요");
+  else toast("새 탭에서 브라우저 메뉴로 저장하세요");
+});
+
+/* ---------- 초기화 ---------- */
+var saved=store.get("gaci-settings",null);
+if(saved){if(saved.target)$("set-target").value=saved.target;
+  if(saved.billable)$("set-hours").value=saved.billable}
+["set-target","set-hours","in-work","in-client","in-hours","in-benefit","in-market",
+ "in-expense","in-expertise","in-urgency","in-risk"].forEach(function(id){
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+document.querySelectorAll('input[name="kind"]').forEach(function(r){
+  r.addEventListener("change",render)});
+render();renderRecords();renderRequests();refreshGithub();
+})();
+</script>
+<script>
+/* ===== 웹앱(PWA) 설치 + 서비스 워커 ===== */
+(function(){
+"use strict";
+var btn=document.getElementById("btn-install");
+var status=document.getElementById("install-status");
+var guide=document.getElementById("install-guide");
+var deferredPrompt=null;
+
+function isStandalone(){
+  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
+    ||window.navigator.standalone===true;
+}
+function showInstalled(msg){
+  btn.disabled=true;
+  btn.textContent="설치 완료 — 홈 화면 아이콘으로 여세요";
+  status.textContent=msg||"이미 설치되어 앱으로 실행 중입니다.";
+  guide.classList.add("hidden");
+}
+function showGuide(msg){
+  guide.classList.remove("hidden");
+  status.textContent=msg||"";
+}
+
+if(isStandalone()){
+  showInstalled();
+}
+
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone()){
+    btn.disabled=false;
+    btn.textContent="앱 설치";
+    status.textContent="설치 준비가 됐어요. 버튼을 누르면 설치 창이 뜹니다.";
+    guide.classList.add("hidden");
+  }
+});
+
+window.addEventListener("appinstalled",function(){
+  deferredPrompt=null;
+  showInstalled("설치가 완료됐어요. 홈 화면의 “가치 산정” 아이콘으로 열 수 있습니다.");
+});
+
+btn.addEventListener("click",function(){
+  if(isStandalone()){showInstalled();return}
+  if(deferredPrompt){
+    var promptEvent=deferredPrompt;
+    deferredPrompt=null;
+    /* BeforeInstallPromptEvent의 설치 창 호출 (window.prompt 아님) */
+    promptEvent["prompt"]();
+    if(promptEvent.userChoice&&promptEvent.userChoice.then){
+      promptEvent.userChoice.then(function(choice){
+        if(choice&&choice.outcome==="accepted"){
+          status.textContent="설치 중입니다. 끝나면 홈 화면에 아이콘이 생깁니다.";
+        }else{
+          showGuide("설치를 취소했어요. 다시 설치하려면 아래 방법을 이용해 주세요.");
+        }
+      }).catch(function(){showGuide()});
+    }
+  }else{
+    /* 아이폰 사파리, 인앱 브라우저, 이미 설치됨 등 프롬프트가 없는 경우 */
+    showGuide("설치 창이 바로 뜨지 않는 브라우저예요. 아래 순서대로 해주세요.");
+    guide.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+});
+
+/* 서비스 워커 등록: 오프라인에서도 앱 셸이 열리도록 캐시 */
+if("serviceWorker" in navigator&&/^https?:$/.test(window.location.protocol)){
+  window.addEventListener("load",function(){
+    /* 먼저 앱 루트 scope를 시도하고(호스팅이 허용하면 페이지 전체 제어),
+       허용되지 않으면 assets/ 기본 scope로 등록 */
+    navigator.serviceWorker.register("sw.js")
+      .catch(function(){return navigator.serviceWorker.register("sw.js")})
+      .catch(function(){/* 등록 실패해도 앱 사용에는 지장 없음 */});
+  });
+}
+})();
+</script>
+</body>
+</html>
